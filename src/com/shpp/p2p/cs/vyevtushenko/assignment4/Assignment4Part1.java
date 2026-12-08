@@ -1,5 +1,6 @@
 package com.shpp.p2p.cs.vyevtushenko.assignment4;
 
+import acm.graphics.GLabel;
 import acm.graphics.GOval;
 import acm.graphics.GRect;
 import acm.util.RandomGenerator;
@@ -73,9 +74,15 @@ public class Assignment4Part1 extends WindowProgram {
         paintBricks();
         paintWalls();
         paintRacket();
-        paintBall();
-        addMouseListeners();
-        moveBall();
+        for(int i = 0; i < NTURNS; i++) {
+            GLabel text = new  GLabel("Brick " + (i + 1));
+            text.setFont("Arial-BOLD-20");
+            add(text, getWidth() / 2.0 - text.getWidth() / 2, 40);
+            paintBall();
+            addMouseListeners();
+            moveBall();
+            remove(ball);
+        }
     }
 
     private void paintBricks() {
